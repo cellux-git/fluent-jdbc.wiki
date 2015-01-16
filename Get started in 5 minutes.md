@@ -1,4 +1,6 @@
-####Include FluentJdbc to your project####
+## Quick start guide ##
+This guides shows how to use FluentJdbc in a project.
+###Include FluentJdbc library###
 ```
 <dependency>
     <groupId>org.fluentjdbc</groupId>
@@ -6,36 +8,141 @@
     <version>0.8</version>
 </dependency>
 ```
-note: it won't bring any additional transitive dependencies.
+note: it won't add any additional transitive dependencies.
+###Create a FluentJdbc instance###
+A FluentJdbc object provides access to the Query API. Queries need access to JDBC Connections. This can be 
 
-####Create a FluentJdbc instance####
-The recommended way to integrate FluentJdbc to your environment is to add a ConnectionProvider. Note that setting a ConnectionProvider is not mandatory, JDBC Connection objects can be directly passed to the API.
+either achieved with a ConnectionProvider (recommended) or passing in specific JDBC Connection object 
 
-######Providing connections from a JDBC DataSource######
+directly.
+```java
+FluentJdbc fluentJdbc = new FluentJdbcBuilder()
+	.connectionProvider(provider) // optional
+	.build();
+```
+####ConnectionProvider####
+Provides JDBC Connections to FluentJdbc Queries.
+#####Connection from DataSource#####
+DataSourceConnectionProvider is provided out of the box
 ```java
 DataSource dataSource = ...
-FluentJdbc fluentJdbc = new FluentJdbcBuilder()
-  .connectionProvider(new DataSourceConnectionProvider(dataSource))
-  .build();
+ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
 ```
-######Providing connections from a callback mechanism######
-Connections can be also acquired from a Connection callback
-The following example demonstrates this with spring's jdbc template
+#####Custom ConnectionProvider#####
 ```java
-JdbcTemplate jdbcTemplate = ...
 ConnectionProvider provider = query -> {
-    jdbcTemplate.execute(connection -> {
-        query.receive(connection);
-    });
+	Connection connection = ...	// get a connection instance
+	query.receive(connection);	// pass the connection to the query
+	...	// release the connection
 }
 ```
-####Querying ####
+Its also possible to borrow Connections from callbacks, eg the one provided by Spring JdbcTemplate:
+```java
+JdbcTemplate template = ...
+ConnectionProvider provider = query -> {
+	jdbcTemplate.execute(connection -> {
+		query.receive(connection);
+	});
+}
+```
+###Run queries###
+With the configured ConnectionProvider
+```java
+Query query = fluentJdbc.query() ...
+```
+Alternatively with a given Connection instance
+```java
+Query query = fluentJdbc.queryOn(connection) ...
+```
+####Update or insert queries####
+The same API can be used for both update and insert queries.
+#####Update#####
+```java
+UpdateResult result = query
+	.update("UPDATE CUSTOMER SET NAME = ?, ADDRESS = ?")
+	.params("John Doe", "Dallas")
+	.run();
+```
+Note: Result contains number of affected rows
+#####Update with named parameters#####
+```java
+Map<String, Object> namedParams = new HashMap<>();
+namedParams.put("name", "John Doe");
+namedParams.put("address", "Dallas");
 
-
-
-
-
-
-Note: other implementations of ConnectionProvider can be used to provide connections in other ways - eg through a Connection callback mechanism.
-ConnectionProvider 
+UpdateResult result = query
+	.update("UPDATE CUSTOMER SET NAME = :name, ADDRESS = :address")
+	.namedParams(namedParams)
+	.run();
+```
+####Select queries#####
+Results of select queries must be mapped from a ResultSet row to a single object. Select queries also support named parameters (see above).
+#####Mapping results#####
+Manually:
+```java
+Mapper<Customer> manualCustomerMapper = resultSet -> {
+	return new Customer(resultSet.getString("NAME"));
+}
+```
+Or automatically to java beans:
+```java
+ObjectMappers objectMappers = ObjectMappers.builder().build();
+Mapper<Customer> beanCustomerMapper = objectMappers.forClass(Customer.class);
+```
+#####List of results#####
+```java
+List<Customer> customer = query
+	.select("SELECT * FROM CUSTOMER WHERE NAME = ?")
+	.params("John Doe")
+	.listResult(customerMapper);
+```
+#####First result#####
+```java
+Optional<Customer> firstCustomer = query
+	.select("SELECT * FROM CUSTOMER WHERE NAME = ?")
+	.params("John Doe")
+	.firstResult(customerMapper);
+```
+#####Convenience mappers#####
+(and named parameters usage)
+```java
+Map<String, Object> namedParams = 
+Long count = query
+	.select("SELECT COUNT(*) FROM CUSTOMER WHERE NAME = :name")
+	.namedParams(namedParams)
+	.singleResult(Mappers.singleLong());
+```
+####Batch inserts or updates####
+Using positional parameters:
+```java
+Iterator<List<Object>> params = ...;
+query
+	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(?, ?)")
+	.params(params)
+	.singleResult(Mappers.singleLong);
+```
+Using named parameters:
+```java
+Iterator<Map<String, Object>> params = ...;
+query
+	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(:name, :address)")
+	.namedParams(params)
+	.run();
+```
+####Custom parameter types####
+Parameters can be normal JDBC types (Integer, Long, String, BigDecimal, java.sql.Date, ...) or even java.time types - supported out of the box.
+```java
+query
+	.update("UPDATE CUSTOMER SET DEADLINE = ?, UPDATED = ?")
+	.params(LocalDate.of(2015, Month.MARCH, 5), Instant.now())
+	.run();
+```
+Support for more types can be registered to FluentJdbc
+```java
+Map<Class, ParamSetter> paramSetters = ...
+FluentJdbc fluentJdbc = new FluentJdbcBuilder()
+	.connectionProvider(provider)
+	.paramSetters(paramSetters)
+	.build();
+```
 
