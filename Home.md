@@ -13,3 +13,5 @@ FluentJdbc is lightweight and has no external dependencies.
 - out of the box support for java.time, Extension API for more custom types
 - automatic mapping of results to java beans
 - named query parameters
+
+[Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)
