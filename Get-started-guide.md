@@ -1,5 +1,7 @@
 ## Quick start guide ##
 This guides shows how to use FluentJdbc in a project.
+###Requirements###
+Java 8
 ###Include FluentJdbc library###
 ```
 <dependency>
