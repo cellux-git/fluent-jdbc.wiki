@@ -112,6 +112,12 @@ Long count = query
 	.namedParams(namedParams)
 	.singleResult(Mappers.singleLong());
 ```
+#####Iterating large resultsets#####
+query
+.select("SELECT * FROM CUSTOMER")
+    .iterateResult(customerMapper, (customer) -> {
+        // do something with the customer
+    });
 ####Batch inserts or updates####
 Using positional parameters:
 ```java
