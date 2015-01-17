@@ -14,4 +14,12 @@ FluentJdbc is lightweight and has no external dependencies.
 - automatic mapping of results to java beans
 - named query parameters
 
+```
+<dependency>
+    <groupId>org.fluentjdbc</groupId>
+    <artifactId>fluentjdbc</artifactId>
+    <version>0.8</version>
+</dependency>
+```
+
 [Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)
