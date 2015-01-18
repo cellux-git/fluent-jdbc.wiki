@@ -11,7 +11,7 @@ FluentJdbc is lightweight and has no external dependencies.
 - a flexible, functional API making the most common JDBC operations trivial one-liners
 - implicit resource management, avoiding leaks of Connections, PreparedStatements, ResultSets
 - out of the box support for java.time, Extension API for more custom types
-- automatic mapping of results to java beans
+- support for automatic mapping of results to java beans
 - named query parameters
 
 ```
