@@ -22,4 +22,5 @@ FluentJdbc is lightweight and has no external dependencies.
 </dependency>
 ```
 
-[Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)
+[Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)  
+[Javadoc](http://zsoltherpai.github.io/fluent-jdbc/apidocs-0.8)
