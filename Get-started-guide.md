@@ -7,7 +7,7 @@ Java 8
 <dependency>
     <groupId>org.fluentjdbc</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>0.8</version>
+    <version>0.9</version>
 </dependency>
 ```
 note: it won't add any additional transitive dependencies.
