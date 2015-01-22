@@ -12,11 +12,7 @@ Java 8
 ```
 note: it won't add any additional transitive dependencies.
 ###Create a FluentJdbc instance###
-A FluentJdbc object provides access to the Query API. Queries need access to JDBC Connections. This can be 
-
-either achieved with a ConnectionProvider (recommended) or passing in specific JDBC Connection object 
-
-directly.
+A FluentJdbc object provides access to the Query API. Queries need access to JDBC Connections. This can be either achieved by a ConnectionProvider (recommended) or passing in specific JDBC Connection object directly.
 ```java
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.connectionProvider(provider) // optional
@@ -47,12 +43,12 @@ ConnectionProvider provider = query -> {
 	});
 }
 ```
-###Run queries###
-With the configured ConnectionProvider
+###Create a query instance###
+With the configured ConnectionProvider (thread-safe)
 ```java
 Query query = fluentJdbc.query() ...
 ```
-Alternatively with a given Connection instance
+Alternatively with a given Connection instance (not thread-safe)
 ```java
 Query query = fluentJdbc.queryOn(connection) ...
 ```
