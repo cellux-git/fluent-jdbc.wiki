@@ -11,39 +11,34 @@ Java 8
 </dependency>
 ```
 note: it won't add any additional transitive dependencies.
-###Create a FluentJdbc instance###
-A FluentJdbc object provides access to the Query API. Queries need access to JDBC Connections. This can be either achieved by a ConnectionProvider (recommended) or passing in specific JDBC Connection object directly.
+###Set up FluentJdbc instance###
+A FluentJdbc instance needs to be configured for the project. It provides access to the Query API. Query 
+
+API ultimately needs access to JDBC Connections. This can be either achieved by a ConnectionProvider 
+
+that feeds it with Connections (recommended), alternatively the API can be instantiated for "one 
+
+session" use using a specific JDBC Connection instance.
+####ConnectionProvider####
+Typically the ConnectionProvider will fetch Connections from a DataSource, the library comes with an 
+
+implementation for that.
+```java
+DataSource dataSource = ...
+ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
+```
+Other implementations are also possible, eg getting the Connection from a JPA session or a Connection 
+
+callback, etc. See documentations for details.
+####Create a FluentJdbc instance####
+A typical use:
 ```java
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.connectionProvider(provider) // optional
 	.build();
 ```
-####ConnectionProvider####
-Provides JDBC Connections to FluentJdbc Queries.
-#####Connection from DataSource#####
-DataSourceConnectionProvider is provided out of the box
-```java
-DataSource dataSource = ...
-ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
-```
-#####Custom ConnectionProvider#####
-```java
-ConnectionProvider provider = query -> {
-	Connection connection = ...	// get a connection instance
-	query.receive(connection);	// pass the connection to the query
-	...	// release the connection
-}
-```
-Its also possible to borrow Connections from callbacks, eg the one provided by Spring JdbcTemplate:
-```java
-JdbcTemplate template = ...
-ConnectionProvider provider = query -> {
-	jdbcTemplate.execute(connection -> {
-		query.receive(connection);
-	});
-}
-```
-###Create a query instance###
+FluentJdbc is thread-safe, no need to create it more than once.
+####Create a Query instance####
 With the configured ConnectionProvider (thread-safe)
 ```java
 Query query = fluentJdbc.query() ...
@@ -52,17 +47,16 @@ Alternatively with a given Connection instance (not thread-safe)
 ```java
 Query query = fluentJdbc.queryOn(connection) ...
 ```
+###Querying###
+The Query interface can then be used to execute SQL queries. Some examples:
 ####Update or insert queries####
-The same API can be used for both update and insert queries.
-#####Update#####
 ```java
 UpdateResult result = query
 	.update("UPDATE CUSTOMER SET NAME = ?, ADDRESS = ?")
 	.params("John Doe", "Dallas")
 	.run();
 ```
-Note: Result contains number of affected rows
-#####Update with named parameters#####
+Or with named parameters
 ```java
 Map<String, Object> namedParams = new HashMap<>();
 namedParams.put("name", "John Doe");
@@ -74,17 +68,18 @@ UpdateResult result = query
 	.run();
 ```
 ####Select queries#####
-Results of select queries must be mapped from a ResultSet row to a single object. Select queries also support named parameters (see above).
 #####Mapping results#####
-Manually:
+A row of in the ResultSet will be mapped to a single object by a Mapper.
+Can be implemented manually:
 ```java
 Mapper<Customer> manualCustomerMapper = resultSet -> {
 	return new Customer(resultSet.getString("NAME"));
 }
 ```
-Or automatically to java beans:
+Or can be mapped automatically to POJOs, based on matching object field names vs db column names. Name matching is case-insensitive and ignores '_' characters.
 ```java
 ObjectMappers objectMappers = ObjectMappers.builder().build();
+// ...
 Mapper<Customer> beanCustomerMapper = objectMappers.forClass(Customer.class);
 ```
 #####List of results#####
@@ -134,7 +129,9 @@ query
 	.run();
 ```
 ####Custom parameter types####
-Parameters can be normal JDBC types (Integer, Long, String, BigDecimal, java.sql.Date, ...) or even java.time types - supported out of the box.
+Parameters can be normal JDBC types (Integer, Long, String, BigDecimal, java.sql.Date, ...) or 
+
+java.time types - supported out of the box.
 ```java
 query
 	.update("UPDATE CUSTOMER SET DEADLINE = ?, UPDATED = ?")
@@ -149,4 +146,3 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.paramSetters(paramSetters)
 	.build();
 ```
-
