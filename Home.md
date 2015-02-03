@@ -1,8 +1,8 @@
-Welcome to the fluent-jdbc wiki!
+Welcome to the fluentjdbc wiki!
 
 ####About FluentJdbc####
 
-Fluent-Jdbc provides a fluent API for executing native SQL queries in java. It is best suited for projects that require fine control over SQL queries and operations in a convenient, declarative way. Can be used
+FluentJdbc provides a fluent API for executing native SQL queries in java. It is best suited for projects that require fine control over SQL queries and operations in a convenient, declarative way. Can be used
 standalone or complement higher level abstractions like JPA or other ORMs.
 
 It provides features like: support for custom parameter types (like java.time), named query parameters, 
