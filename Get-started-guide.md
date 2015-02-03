@@ -150,4 +150,5 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 Transaction-managed connections can be provided by the ConnectionProvider implementation. This is possible in a number of ways.
 - Using a transaction-aware DataSource (eg JEE DataSources, Spring's TransactionAwareDataSourceProxy)
 - Getting the underlying connection from a JPA session (eg Guice Persist with JPA)
-- There is an extension library for Guice Persist: fluentjdbc-guice-persist, which supports standalone transaction management without needing JPA
+- Getting transaction-managed connection from a Connection callback.
+- There is an extension library for Guice Persist: fluentjdbc-guice-persist, which supports standalone transaction management (without JPA or other tech)
