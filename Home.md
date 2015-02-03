@@ -2,7 +2,7 @@ Welcome to the fluent-jdbc wiki!
 
 ####About FluentJdbc####
 
-Fluent-Jdbc provides a fluent API for executing SQL queries in java. It is best suited for projects that
+Fluent-Jdbc provides a fluent API for executing native SQL queries in java. It is best suited for projects that
 require fine control over SQL queries and operations in a convenient, declarative way.
 
 It wraps JDBC, provides additional features while avoids JDBC inconveniences and clutter. Fluent-Jdbc is
@@ -17,7 +17,7 @@ light-weight, has no 3rd party dependencies.
 
 ```
 <dependency>
-    <groupId>org.fluentjdbc</groupId>
+    <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
     <version>0.9</version>
 </dependency>
