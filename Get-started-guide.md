@@ -5,7 +5,7 @@ Java 8
 ###Include FluentJdbc library###
 ```
 <dependency>
-    <groupId>org.fluentjdbc</groupId>
+    <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
     <version>0.9</version>
 </dependency>
