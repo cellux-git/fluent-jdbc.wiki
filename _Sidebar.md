@@ -9,6 +9,7 @@
   * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
 * Integration
   * ConnectionProvider
+    * DataSource
     * Spring Data
     * JEE/EJB
     * Guice Persist
