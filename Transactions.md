@@ -1,4 +1,4 @@
-All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. This is possible in a number of ways:
+All queries will be executed in transactions as long as Connections provided by the [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider) are transaction-managed. This is possible in a number of ways:
 
 ##### Using a transaction-aware DataSource #####
 Many frameworks provide transaction-aware DataSources. If's ConnectionProvider is based on such a DataSource, all FluentJdbc operations will be executed as part of the current transaction (if any). 
