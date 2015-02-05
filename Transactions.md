@@ -23,4 +23,4 @@ Guice Persist transaction-management / annotations can be used without JPA. Flue
 
 ##### Custom ConnectionProvider #####
 Custom ConnectionProvider can be implemented to integrate with other transaction-management solutions.
-* Other integration
+* [Other integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Other-integration)
