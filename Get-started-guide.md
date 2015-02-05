@@ -19,7 +19,7 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
         // maybe further customizations
 	.build();
 ```
-Note: There are many other ways than using a DataSource to integrate FluentJdbc to an environment. See further details at ConnectionProvider page.
+Note: There are many other ways than using a DataSource to integrate FluentJdbc to an environment. See further details at the Integration / ConnectionProvider section in the sidebar. 
 ####Create a Query API instance####
 With the configured ConnectionProvider (thread-safe)
 ```java
