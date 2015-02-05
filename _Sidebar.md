@@ -11,7 +11,7 @@
   * [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider)
     * [DataSource](https://github.com/zsoltherpai/fluent-jdbc/wiki/DataSource)
     * Spring Data
-    * JEE/EJB
+    * [JEE/EJB](https://github.com/zsoltherpai/fluent-jdbc/wiki/JEE-EJB)
     * Guice Persist
     * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)
     * JPA
