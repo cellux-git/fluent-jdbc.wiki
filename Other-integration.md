@@ -1,0 +1,1 @@
+Integration to most environments is possible with custom ConnectionProvider implementations. Check [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider) page for the implementation pattern. 
