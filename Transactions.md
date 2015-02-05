@@ -5,6 +5,7 @@ Many frameworks provide transaction-aware DataSources. If's ConnectionProvider i
 See integration pages for detailed examples:
 * Spring integration
 * JEE/EJB integration
+* [DataSource integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/DataSource)
 
 ##### Using the underlying connections of JPA #####
 The underlying connection of a JPA session can be extracted from the EntityManager. 
