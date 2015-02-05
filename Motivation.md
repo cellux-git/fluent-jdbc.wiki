@@ -23,4 +23,4 @@ has no 3rd party dependencies.
 ```
 
 [Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)  
-[Javadoc](http://zsoltherpai.github.io/fluent-jdbc/apidocs-0.9.1)
+[Javadoc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Javadoc)
