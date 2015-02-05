@@ -6,7 +6,7 @@
     * Select
     * Insert / Update
     * Batch
-  * Transactions
+  * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
 * Integration
   * ConnectionProvider
     * Spring
