@@ -1,5 +1,25 @@
-All queries will be executed in transactions as long as Connections provided by the ConnectionProvided are transaction-managed. This is possible in a number of ways:
-* Using a transaction-aware DataSource (eg JEE DataSources, Spring's TransactionAwareDataSourceProxy)
-* Extracting the underlying connection from a JPA session
-* Getting transaction-managed connection from a Connection callback.
-* There is an extension library for Guice Persist: fluentjdbc-guice-persist, which supports standalone transaction management (without JPA or other tech)
+All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. This is possible in a number of ways:
+
+##### Using a transaction-aware DataSource #####
+Many frameworks provide transaction-aware DataSources. If's ConnectionProvider is based on such a DataSource, all FluentJdbc operations will be executed as part of the current transaction (if any). 
+See integration pages for detailed examples:
+* Spring integration
+* JEE/EJB integration
+
+##### Using the underlying connections of JPA #####
+The underlying connection of a JPA session can be extracted from the EntityManager. 
+See integration pages for detailed examples:
+* JPA integration
+* Guice Persist integration (provided as module)
+
+##### Transaction-managed Connection callback #####
+Some frameworks provide transaction-management through Connection callbacks. The API of ConnectionProvider makes these easy to integrate with. See integration page for examples:
+* Connection callbacks integration
+
+##### Standalone transaction-management with GuicePersist (non-JPA) #####
+Guice Persist transaction-management / annotations can be used without JPA. FluentJdbc Guice Persist extension library provides a module for this:
+* Guice Persist integration (provided as module)
+
+##### Custom ConnectionProvider #####
+Custom ConnectionProvider can be implemented to integrate with other transaction-management solutions.
+* Other integration
