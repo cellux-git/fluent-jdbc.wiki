@@ -1,1 +1,1 @@
-Welcome to the FluentJdbc wiki! Please use the sidebar to navigate the documentation. [Motivation](https://github.com/zsoltherpai/fluent-jdbc/wiki/Motivation) may be a good place to start.
+Welcome to the FluentJdbc wiki! Please use the sidebar to navigate the documentation. The [Motivation] (https://github.com/zsoltherpai/fluent-jdbc/wiki/Motivation) page may be a good place to start.
