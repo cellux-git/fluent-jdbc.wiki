@@ -4,7 +4,7 @@ All queries will be executed in transactions as long as Connections provided by 
 Many frameworks provide transaction-aware DataSources. If's ConnectionProvider is based on such a DataSource, all FluentJdbc operations will be executed as part of the current transaction (if any). 
 See integration pages for detailed examples:
 * Spring integration
-* JEE/EJB integration
+* [JEE/EJB integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/JEE-EJB)
 * [DataSource integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/DataSource)
 
 ##### Using the underlying connections of JPA #####
