@@ -13,7 +13,7 @@
     * Spring Data
     * JEE/EJB
     * Guice Persist
-    * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)Connection callbacks
+    * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)
     * JPA
     * Other
 * [Javadoc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Javadoc)
