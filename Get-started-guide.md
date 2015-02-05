@@ -1,5 +1,4 @@
-## Quick start guide ##
-This guides shows how to use FluentJdbc in a project.
+This guide shows how to use FluentJdbc in a project.
 ###Requirements###
 Java 8
 ###Include FluentJdbc library###
@@ -7,56 +6,41 @@ Java 8
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>0.9</version>
+    <version>0.9.1</version>
 </dependency>
 ```
-note: it won't add any additional transitive dependencies.
 ###Set up FluentJdbc instance###
-A FluentJdbc instance needs to be configured for the project. It provides access to the Query API. Query 
-
-API ultimately needs access to JDBC Connections. This can be either achieved by a ConnectionProvider 
-
-that feeds it with Connections (recommended), alternatively the API can be instantiated for "one 
-
-session" use using a specific JDBC Connection instance.
-####ConnectionProvider####
-Typically the ConnectionProvider will fetch Connections from a DataSource, the library comes with an 
-
-implementation for that.
+A FluentJdbc instance needs to be configured for the project. It's responsible for custom configuration and provides access to the Query API. The Query API needs access to JDBC Connections, provided by a ConnectionProvider. The following example shows this based on a JDBC DataSource.
 ```java
 DataSource dataSource = ...
 ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
-```
-Other implementations are also possible, eg getting the Connection from a JPA session or a Connection 
-
-callback, etc. See documentations for details.
-####Create a FluentJdbc instance####
-A typical use:
-```java
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
-	.connectionProvider(provider) // optional
+	.connectionProvider(provider)
+        // maybe further customizations
 	.build();
 ```
-FluentJdbc is thread-safe, no need to create it more than once.
-####Create a Query instance####
+Note: There are many other ways than using a DataSource to integrate FluentJdbc to an environment. See further details at ConnectionProvider page.
+####Create a Query API instance####
 With the configured ConnectionProvider (thread-safe)
 ```java
-Query query = fluentJdbc.query() ...
+Query query = fluentJdbc.query();
 ```
 Alternatively with a given Connection instance (not thread-safe)
 ```java
-Query query = fluentJdbc.queryOn(connection) ...
+Connection connection = ...
+Query query = fluentJdbc.queryOn(connection);
 ```
 ###Querying###
-The Query interface can then be used to execute SQL queries. Some examples:
+The Query interface can then be used to execute SQL queries. Check the Query API page for all the details. Some examples:
 ####Update or insert queries####
+With positional parameters
 ```java
 UpdateResult result = query
 	.update("UPDATE CUSTOMER SET NAME = ?, ADDRESS = ?")
 	.params("John Doe", "Dallas")
 	.run();
 ```
-Or with named parameters
+With named parameters
 ```java
 Map<String, Object> namedParams = new HashMap<>();
 namedParams.put("name", "John Doe");
@@ -68,19 +52,19 @@ UpdateResult result = query
 	.run();
 ```
 ####Select queries#####
-#####Mapping results#####
-A row of in the ResultSet will be mapped to a single object by a Mapper.
-Can be implemented manually:
+All result rows of a select query will be mapped to single java object by a Mapper.
+#####Mappers#####
+Implemented manually
 ```java
 Mapper<Customer> manualCustomerMapper = resultSet -> {
 	return new Customer(resultSet.getString("NAME"));
 }
 ```
-Or can be mapped automatically to POJOs, based on matching object field names vs db column names. Name matching is case-insensitive and ignores '_' characters.
+Generated baed on object field name / column name matching (case-insensitive, ignoring '_')
 ```java
 ObjectMappers objectMappers = ObjectMappers.builder().build();
-// ...
-Mapper<Customer> beanCustomerMapper = objectMappers.forClass(Customer.class);
+...
+Mapper<Customer> generatedCustomerMapper = objectMappers.forClass(Customer.class);
 ```
 #####List of results#####
 ```java
@@ -97,9 +81,8 @@ Optional<Customer> firstCustomer = query
 	.firstResult(customerMapper);
 ```
 #####Convenience mappers#####
-(and named parameters usage)
 ```java
-Map<String, Object> namedParams = 
+Map<String, Object> namedParams = ...
 Long count = query
 	.select("SELECT COUNT(*) FROM CUSTOMER WHERE NAME = :name")
 	.namedParams(namedParams)
@@ -112,7 +95,7 @@ query
         // do something with the customer
     });
 ####Batch inserts or updates####
-Using positional parameters:
+With positional parameters:
 ```java
 Iterator<List<Object>> params = ...;
 query
@@ -120,7 +103,7 @@ query
 	.params(params)
 	.singleResult(Mappers.singleLong);
 ```
-Using named parameters:
+With named parameters:
 ```java
 Iterator<Map<String, Object>> params = ...;
 query
@@ -147,8 +130,5 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.build();
 ```
 ####Transactions####
-Transaction-managed connections can be provided by the ConnectionProvider implementation. This is possible in a number of ways.
-- Using a transaction-aware DataSource (eg JEE DataSources, Spring's TransactionAwareDataSourceProxy)
-- Getting the underlying connection from a JPA session (eg Guice Persist with JPA)
-- Getting transaction-managed connection from a Connection callback.
-- There is an extension library for Guice Persist: fluentjdbc-guice-persist, which supports standalone transaction management (without JPA or other tech)
+All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. Check the Transactions page for further details.
+
