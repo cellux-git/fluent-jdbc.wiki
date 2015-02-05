@@ -8,7 +8,7 @@
     * Batch
   * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
 * Integration
-  * ConnectionProvider
+  * [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider)
     * DataSource
     * Spring Data
     * JEE/EJB
