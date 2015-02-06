@@ -11,7 +11,7 @@ See integration pages for concrete examples:
 The underlying connection of a JPA session can be extracted from the EntityManager. 
 See integration pages for detailed examples:
 * JPA integration
-* [Guice Persist integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)Guice Persist integration
+* [Guice Persist integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)
 
 ##### Transaction-managed Connection callback #####
 Some frameworks provide transaction-management through Connection callbacks. The API of ConnectionProvider makes these easy to integrate with. See integration page for examples:
