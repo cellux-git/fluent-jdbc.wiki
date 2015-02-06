@@ -11,7 +11,7 @@ See integration pages for concrete examples:
 The underlying connection of a JPA session can be extracted from the EntityManager. 
 See integration pages for detailed examples:
 * JPA integration
-* Guice Persist integration (provided as module)
+* [Guice Persist integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)Guice Persist integration
 
 ##### Transaction-managed Connection callback #####
 Some frameworks provide transaction-management through Connection callbacks. The API of ConnectionProvider makes these easy to integrate with. See integration page for examples:
@@ -19,7 +19,7 @@ Some frameworks provide transaction-management through Connection callbacks. The
 
 ##### Standalone transaction-management with GuicePersist (non-JPA) #####
 Guice Persist transaction-management / annotations can be used without JPA. FluentJdbc Guice Persist extension library provides a module for this:
-* Guice Persist integration (provided as module)
+* [Guice Persist integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)Guice Persist integration
 
 ##### Custom ConnectionProvider #####
 Custom ConnectionProvider can be implemented to integrate with other transaction-management solutions.
