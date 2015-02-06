@@ -2,7 +2,7 @@
   * [Motivation](https://github.com/zsoltherpai/fluent-jdbc/wiki/Motivation)
   * [Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)
   * [Configuration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Configuration)
-  * Query API
+  * [Query API](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-API)
     * Select
     * Insert / Update
     * Batch
