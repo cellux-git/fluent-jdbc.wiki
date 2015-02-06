@@ -18,5 +18,5 @@
     * [Guice Persist](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)
     * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)
     * JPA
-    * Other
+    * [Other](https://github.com/zsoltherpai/fluent-jdbc/wiki/Other-integration)
 * [Javadoc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Javadoc)
