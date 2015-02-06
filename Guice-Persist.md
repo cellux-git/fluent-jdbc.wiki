@@ -9,20 +9,14 @@ FluentJdbc has an extension library to support integration with Guice Persist.
 ```
 Note: version should match FluentJdbc's version
 
-It contains 2 modules to support:
+It implements modules to support:
 * Standalone FluentJdbc - including transaction management
 * Integration to Guice Persist with JPA (JpaPersistModule)
 
 #### Standalone FluentJdbc with GuicePersist transaction management ####
-StandaloneFluentJdbcModule will set / override the ConnectionProvider with an own implementation and 
+StandaloneFluentJdbcModule will set / override the ConnectionProvider with an own implementation and binds FluentJdbc and Query instances to Guice container. @Transactional annotation can be used to declare transactions. 
 
-binds FluentJdbc and Query instances to Guice container. @Transactional annotation can be used to 
-
-declare transactions. 
-
-Needs configuration of FluentJdbc (through FluentJdbcBuilder), and a DataSource (preferably one based on 
-
-a pool). 
+Needs configuration of FluentJdbc (through FluentJdbcBuilder), and a DataSource (preferably one based on a pool). 
 ```java
 DataSource dataSource = ... 
 FluentJdbcBuilder builder = new FluentJdbcBuilder()...
@@ -31,15 +25,9 @@ install(fluentJdbcModule);
 ```
 
 #### Integration with Guice Persist JpaPersistModule ####
-JpaFluentJdbcModule can be used in conjunction with JpaPersistModule to integrate seamlessly with JPA 
+JpaFluentJdbcModule can be used in conjunction with JpaPersistModule to integrate seamlessly with JPA (including transactions). The module will override the ConnectionProvider with an own implementation that extracts Connections from the JPA EntityManager.
 
-(including transactions). The module will override the ConnectionProvider with an own implementation 
-
-that extracts Connections from the JPA EntityManager.
-
-Extraction of Connections from an EntityManager requires the use of vendor specific API. The modules 
-
-also needs configuration of FluentJdbc (through FluentJdbcBuilder)
+Extraction of Connections from an EntityManager requires the use of vendor specific API. The modules also needs configuration of FluentJdbc (through FluentJdbcBuilder)
 ```java
 FluentJdbcBuilder fluentJdbcBuilder = new FluentJdbcBuilder()... 
 JpaConnectionExtractor extractor = ... 
