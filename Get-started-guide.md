@@ -89,11 +89,13 @@ Long count = query
 	.singleResult(Mappers.singleLong());
 ```
 #####Iterating large resultsets#####
+```java
 query
-.select("SELECT * FROM CUSTOMER")
+    .select("SELECT * FROM CUSTOMER")
     .iterateResult(customerMapper, (customer) -> {
         // do something with the customer
     });
+```
 ####Batch inserts or updates####
 With positional parameters:
 ```java
