@@ -15,7 +15,7 @@
     * [DataSource](https://github.com/zsoltherpai/fluent-jdbc/wiki/DataSource)
     * [Spring Jdbc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Spring-Jdbc)
     * [JEE/EJB](https://github.com/zsoltherpai/fluent-jdbc/wiki/JEE-EJB)
-    * Guice Persist
+    * [Guice Persist](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)
     * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)
     * JPA
     * Other
