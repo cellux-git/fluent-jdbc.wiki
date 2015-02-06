@@ -8,7 +8,7 @@
     * Batch
   * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
   * Query parameter types
-  * Auto-generated POJO mapping
+  * Auto POJO mapping
 
 * Integration
   * [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider)
