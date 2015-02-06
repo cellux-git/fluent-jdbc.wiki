@@ -36,7 +36,7 @@ install(..., jpaPersistModule, fluentJdbcModule, ...)
 ```
 Examples for JpaConnectionExtractor:
 
-##### EclipseLink and JPA 2.0 #####
+##### EclipseLink #####
 ```java
 JpaConnectionExtractor extractor = entityManager -> {
     return entityManager.unwrap(java.sql.Connection.class);
