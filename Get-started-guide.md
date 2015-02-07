@@ -61,7 +61,7 @@ Mapper<Customer> manualCustomerMapper = resultSet -> {
 	return new Customer(resultSet.getString("NAME"));
 }
 ```
-Generated baed on object field name / column name matching (case-insensitive, ignoring '_')
+Generated based on object field name / column name matching (case-insensitive, ignoring '_')
 ```java
 ObjectMappers objectMappers = ObjectMappers.builder().build();
 ...
