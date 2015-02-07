@@ -53,20 +53,7 @@ UpdateResult result = query
 	.run();
 ```
 ####Select queries#####
-All result rows of a select query will be mapped to single java object by a Mapper.
-#####Mappers#####
-Implemented manually
-```java
-Mapper<Customer> manualCustomerMapper = resultSet -> {
-	return new Customer(resultSet.getString("NAME"));
-}
-```
-Generated based on object field name / column name matching (case-insensitive, ignoring '_')
-```java
-ObjectMappers objectMappers = ObjectMappers.builder().build();
-...
-Mapper<Customer> generatedCustomerMapper = objectMappers.forClass(Customer.class);
-```
+Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed explanation. Some examples:
 #####List of results#####
 ```java
 List<Customer> customer = query
