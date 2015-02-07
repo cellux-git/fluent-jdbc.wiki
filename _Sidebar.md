@@ -1,22 +1,22 @@
-* User's guide
-  * [Motivation](https://github.com/zsoltherpai/fluent-jdbc/wiki/Motivation)
-  * [Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)
-  * [Configuration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Configuration)
-  * [Query API](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-API)
-    * Select
-    * Insert / Update
-    * Batch
-  * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
-  * Query parameter types
-  * Auto POJO mapping
+  * User's guide
+    * [Motivation](https://github.com/zsoltherpai/fluent-jdbc/wiki/Motivation)
+    * [Get started guide](https://github.com/zsoltherpai/fluent-jdbc/wiki/Get-started-guide)
+    * [Configuration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Configuration)
+    * [Query API](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-API)
+      * Select
+      * Insert / Update
+      * Batch
+    * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
+    * Query parameter types
+    * Auto POJO mapping
 
 * Integration
   * [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider)
-    * [DataSource](https://github.com/zsoltherpai/fluent-jdbc/wiki/DataSource)
-    * [Spring Jdbc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Spring-Jdbc)
-    * [JEE/EJB](https://github.com/zsoltherpai/fluent-jdbc/wiki/JEE-EJB)
-    * [Guice Persist](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)
-    * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)
-    * JPA
-    * [Other](https://github.com/zsoltherpai/fluent-jdbc/wiki/Other-integration)
+  * [DataSource](https://github.com/zsoltherpai/fluent-jdbc/wiki/DataSource)
+  * [Spring Jdbc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Spring-Jdbc)
+  * [JEE/EJB](https://github.com/zsoltherpai/fluent-jdbc/wiki/JEE-EJB)
+  * [Guice Persist](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)
+  * [Connection callbacks](https://github.com/zsoltherpai/fluent-jdbc/wiki/Connection-callbacks)
+  * JPA
+  * [Other](https://github.com/zsoltherpai/fluent-jdbc/wiki/Other-integration)
 * [Javadoc](https://github.com/zsoltherpai/fluent-jdbc/wiki/Javadoc)
