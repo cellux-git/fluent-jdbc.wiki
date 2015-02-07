@@ -132,5 +132,5 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.build();
 ```
 ####Transactions####
-All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. Check the Transactions page for further details.
+All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. Check the [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) page for further details.
 
