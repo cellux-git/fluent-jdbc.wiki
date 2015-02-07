@@ -12,7 +12,7 @@ Query query = fluentJdbc.queryOn(connection);
 Query instance is thread-safe (given it's ConnectionProvider is thread-safe), can be used to run any number of queries. An application - in general - instantiates a single instance of Query to use it for all of it's FluentJdbc query operations.
 
 Supported operations are:
-* Select
+* [Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)
 * Insert / update
 * Batch insert / update
 
