@@ -9,7 +9,7 @@ Connection connection = ...
 Query query = fluentJdbc.queryOn(connection);
 ```
 #### Using the Query interface ####
-Query instance is thread-safe (given it's ConnectionProvider is thread-safe) and reentrant: can be used to run any number of queries. An application - in general - instantiates a single instance of Query to use it for all of it's FluentJdbc query operations.
+Query instance is thread-safe (given it's ConnectionProvider is thread-safe), can be used to run any number of queries. An application - in general - instantiates a single instance of Query to use it for all of it's FluentJdbc query operations.
 
 Supported operations are:
 * Select
