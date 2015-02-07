@@ -30,8 +30,9 @@ Alternatively with a given Connection instance (not thread-safe)
 Connection connection = ...
 Query query = fluentJdbc.queryOn(connection);
 ```
+The Query interface can then be used to execute SQL queries.
 ###Querying###
-The Query interface can then be used to execute SQL queries. Check the Query API page for all the details. Some examples:
+Some examples:
 ####Update or insert queries####
 With positional parameters
 ```java
@@ -71,7 +72,7 @@ Mapper<Customer> generatedCustomerMapper = objectMappers.forClass(Customer.class
 List<Customer> customer = query
 	.select("SELECT * FROM CUSTOMER WHERE NAME = ?")
 	.params("John Doe")
-	.listResult(customerMapper);
+	.listResult(resultSet -> new Customer(resultSet.getString("NAME")));
 ```
 #####First result#####
 ```java
@@ -80,7 +81,7 @@ Optional<Customer> firstCustomer = query
 	.params("John Doe")
 	.firstResult(customerMapper);
 ```
-#####Convenience mappers#####
+#####Single result, convenience mappers#####
 ```java
 Map<String, Object> namedParams = ...
 Long count = query
@@ -103,7 +104,7 @@ Iterator<List<Object>> params = ...;
 query
 	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(?, ?)")
 	.params(params)
-	.singleResult(Mappers.singleLong);
+	.run();
 ```
 With named parameters:
 ```java
@@ -114,23 +115,16 @@ query
 	.run();
 ```
 ####Custom parameter types####
-Parameters can be normal JDBC types (Integer, Long, String, BigDecimal, java.sql.Date, ...) or 
-
-java.time types - supported out of the box.
+Parameters can be normal JDBC types (Integer, Long, String, BigDecimal, java.sql.Date, ...) or java.time types - supported out of the box.
 ```java
 query
 	.update("UPDATE CUSTOMER SET DEADLINE = ?, UPDATED = ?")
 	.params(LocalDate.of(2015, Month.MARCH, 5), Instant.now())
 	.run();
 ```
-Support for more types can be registered to FluentJdbc
-```java
-Map<Class, ParamSetter> paramSetters = ...
-FluentJdbc fluentJdbc = new FluentJdbcBuilder()
-	.connectionProvider(provider)
-	.paramSetters(paramSetters)
-	.build();
-```
+
+Support for more types can be configured. See query parameter types page for more details
+
 ####Transactions####
 All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. Check the [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) page for further details.
 
