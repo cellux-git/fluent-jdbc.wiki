@@ -4,7 +4,7 @@
     * [Configuration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Configuration)
     * [Query API](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-API)
       * [Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)
-      * Insert / Update
+      * [Insert / Update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Insert---Update)
       * Batch
     * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
     * Query parameter types
