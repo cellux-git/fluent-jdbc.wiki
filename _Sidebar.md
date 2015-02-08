@@ -7,7 +7,7 @@
       * [Insert / Update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Insert---Update)
       * [Batch](https://github.com/zsoltherpai/fluent-jdbc/wiki/Batch)
     * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
-    * Query parameter types
+    * [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types)
     * Auto POJO mapping
 
 * Integration
