@@ -2,6 +2,7 @@
 ```java
 query.select(sqlQuery)...
 ```
+Creates a select query that can be parameterized, customized and executed.
 ####Parameters####
 Both positional and named parameters are supported
 ```java
@@ -18,6 +19,9 @@ query
     ...
 ```
 ####Query customization####
+Select queries can be customized, eg 
+* fetchSize - number of rows fetched from the db per round-trip, overrides default set in FluentJdbc (if any) or db vendor default
+* maxRows - limit max number of rows returned by the db 
 ```java
 query
     .select("SELECT * FROM CUSTOMER WHERE NAME = :name")
@@ -88,4 +92,4 @@ List<Customer> customer = query
     .filter(customer::isActive)
     .listResult(customerMapper);
 ```
-Note: results will be fetched from the DB, this should be used conciously.
+Note: since all results will be fetched from the DB, this should be used conciously.
