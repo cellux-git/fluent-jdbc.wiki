@@ -1,7 +1,7 @@
 ###Supported types####
 
 Queries accept the following types as parameters:
-* standard jdbc types
+* standard jdbc supported types (like Integer, Long, String, BigDecimal, java.sql.Date, primitives, ...)
 * java.time types
 * any custom types - requires custom ParamSetters
 
