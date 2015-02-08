@@ -87,6 +87,8 @@ query
     });
 ```
 ####Batch inserts or updates####
+Check [Batch](https://github.com/zsoltherpai/fluent-jdbc/wiki/Batch) page for more usage details. Some examples:
+
 With positional parameters:
 ```java
 Iterator<List<Object>> params = ...;
