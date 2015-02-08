@@ -45,7 +45,7 @@ ObjectMappers objectMappers = ObjectMappers.builder().build();
 ...
 Mapper<Customer> generatedCustomerMapper = objectMappers.forClass(Customer.class);
 ```
-Note: some convenience mappers can be found 
+Check Auto POJO mapping page for more details.
 #####List#####
 ```java
 List<Customer> customers = query
