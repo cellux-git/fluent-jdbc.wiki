@@ -45,7 +45,7 @@ ObjectMappers objectMappers = ObjectMappers.builder().build();
 ...
 Mapper<Customer> generatedCustomerMapper = objectMappers.forClass(Customer.class);
 ```
-Check Auto POJO mapping page for more details.
+Check [Auto POJO mapping](https://github.com/zsoltherpai/fluent-jdbc/wiki/Auto-POJO-mapping) page for more details.
 #####List#####
 ```java
 List<Customer> customers = query
