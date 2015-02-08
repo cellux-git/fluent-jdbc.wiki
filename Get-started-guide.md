@@ -114,7 +114,7 @@ query
 	.run();
 ```
 
-Support for more types can be configured. See query parameter types page for more details
+Support for more types can be configured. See [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types) page for more details
 
 ####Transactions####
 All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. Check the [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) page for further details.
