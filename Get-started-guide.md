@@ -34,6 +34,8 @@ The Query interface can then be used to execute SQL queries.
 ###Querying###
 Some examples:
 ####Update or insert queries####
+Check [Insert / Update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Insert---Update) page for detailed usage instructions. Some examples:
+
 With positional parameters
 ```java
 UpdateResult result = query
@@ -53,7 +55,7 @@ UpdateResult result = query
 	.run();
 ```
 ####Select queries#####
-Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed explanation. Some examples:
+Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed usage details. Some examples:
 #####List of results#####
 ```java
 List<Customer> customer = query
