@@ -55,7 +55,7 @@ UpdateResult result = query
 	.run();
 ```
 ####Select queries#####
-Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed usage details. Some examples:
+Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed usage details on querying and result mapping. Some examples:
 #####List of results#####
 ```java
 List<Customer> customer = query
