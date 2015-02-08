@@ -26,6 +26,6 @@ There is no default batch size, which means insert/updates will be executed in a
 query
 	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(:name, :address)")
 	.namedParams(params)
-        .batchSize(1000)
+	.batchSize(1000)
 	.run();
 ```
