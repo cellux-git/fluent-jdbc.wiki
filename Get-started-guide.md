@@ -16,7 +16,7 @@ DataSource dataSource = ...
 ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.connectionProvider(provider)
-        // maybe further customizations
+        // optionally further configuration
 	.build();
 ```
 Note: There are many other ways than using a DataSource to integrate FluentJdbc to an environment. See further details at the Integration / ConnectionProvider section in the sidebar. 
