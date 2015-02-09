@@ -19,7 +19,7 @@ Some frameworks provide transaction-management through Connection callbacks. The
 
 ##### Standalone transaction-management with GuicePersist (non-JPA) #####
 Guice Persist transaction-management / annotations can be used without JPA. FluentJdbc Guice Persist extension library provides a module for this:
-* [Guice Persist integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)Guice Persist integration
+* [Guice Persist integration](https://github.com/zsoltherpai/fluent-jdbc/wiki/Guice-Persist)
 
 ##### Custom ConnectionProvider #####
 Custom ConnectionProvider can be implemented to integrate with other transaction-management solutions.
