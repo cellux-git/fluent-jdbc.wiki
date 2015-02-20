@@ -4,7 +4,7 @@ FluentJdbc has an extension library to support integration with Guice Persist.
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc-guice-persist</artifactId>
-    <version>0.9.1</version>
+    <version>0.9.2</version>
 </dependency>
 ```
 Note: version should match FluentJdbc's version
