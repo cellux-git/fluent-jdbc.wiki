@@ -2,7 +2,7 @@ This guide shows how to use FluentJdbc in a project.
 ###Requirements###
 Java 8
 ###Include FluentJdbc library###
-```
+```xml
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
