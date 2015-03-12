@@ -6,6 +6,6 @@ ConnectionProvider cp = query -> {
     connection.close()          // release connection - may not be needed if connection is already managed
 }  
 ```
-FluentJdbc provides implementations for the most common scenarios out of the box, eg acquiring Connections from a DataSource. Check the sidebar menu for ConnectionProvider implementations and examples.
+FluentJdbc provides implementations for the most common scenarios out of the box, eg acquiring Connections from a DataSource. Check the sidebar menu under integrations for concrete implementations and examples.
 
  
