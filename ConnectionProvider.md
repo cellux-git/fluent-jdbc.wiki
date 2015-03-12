@@ -1,4 +1,4 @@
-A ConnectionProvider is responsible for providing JDBC Connections to FluentJdbc's query operations. The implementations follow the following pattern:
+A ConnectionProvider is responsible for providing JDBC Connections to FluentJdbc's query operations. The implementations generally follow the pattern below:
 ```java
 ConnectionProvider cp = query -> {
     Connection connection = ... // acquire a connection 
