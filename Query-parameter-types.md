@@ -26,7 +26,7 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 #####Example: support for the UUID class - by setting it as a String#####
 ```java
 ParamSetter uuidParamSetter = (param, preparedStatement, i) -> {
-    preparedStatement.setString(i, param);
+    preparedStatement.setString(i, param.toString());
 }
 
 Map<Class, ParamSetter> paramSetters = new HashMap<>();
