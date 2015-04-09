@@ -1,4 +1,4 @@
-This guide shows how to use FluentJdbc in a project.
+This guide shows how to get started with FluentJdbc in a project.
 ###Requirements###
 Java 8
 ###Include FluentJdbc library###
@@ -10,22 +10,22 @@ Java 8
 </dependency>
 ```
 ###Set up FluentJdbc instance###
-A FluentJdbc instance needs to be configured for the project. It's responsible for custom configuration and provides access to the Query API. The Query API needs access to JDBC Connections, provided by a ConnectionProvider. The following example shows this based on a JDBC DataSource.
+A FluentJdbc instance is responsible for configuring FluentJdbc for a project and provides access to the Query API. The Query API needs access to JDBC Connections, provided by a ConnectionProvider. The following example shows this based on a JDBC DataSource.
 ```java
 DataSource dataSource = ...
 ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.connectionProvider(provider)
-        // optionally further configuration
+        // optional other configuration
 	.build();
 ```
 Note: There are many other ways than using a DataSource to integrate FluentJdbc to an environment. See further details at the Integration / ConnectionProvider section in the sidebar. 
 ####Create a Query API instance####
-With the configured ConnectionProvider (thread-safe)
+With the configured ConnectionProvider
 ```java
 Query query = fluentJdbc.query();
 ```
-Alternatively with a given Connection instance (not thread-safe)
+Alternatively with a given Connection instance
 ```java
 Connection connection = ...
 Query query = fluentJdbc.queryOn(connection);
@@ -55,7 +55,7 @@ UpdateResult result = query
 	.run();
 ```
 ####Select queries#####
-Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed usage details on querying and result mapping. Some examples:
+Check the [Select]([Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)) page for detailed usage details on select querying and result mapping. Some examples:
 #####List of results#####
 ```java
 List<Customer> customer = query
@@ -117,5 +117,5 @@ query
 Support for more types can be configured. See [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types) page for more details
 
 ####Transactions####
-All queries will be executed in transactions as long as Connections provided by the ConnectionProvider are transaction-managed. Check the [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) page for further details.
+All queries executed through the query API rely on Connections provided by the ConnectionProvider being transaction-managed if necessary. Check the [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) page for further details.
 
