@@ -14,4 +14,4 @@ Adds parameter setters to support query parameters of custom types, like UUID or
 
 **defaultFetchSize(Integer rows)**
 
-Overrides vendor default fetch size for select queries. Some vendors may have fetch sizes that results in bad performance (Oracle has 10), or memory issues (MySQL fetch size is infinite). 
+Overrides vendor default fetch size for select queries. Some vendors have default fetch sizes that may result in bad performance (Oracle defaults to 10), or memory issues (MySQL default is infinite). 
