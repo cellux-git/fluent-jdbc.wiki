@@ -13,8 +13,8 @@ Query instance is thread-safe (given it's ConnectionProvider is thread-safe), ca
 
 Supported operations are:
 * [Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)
-* Insert / update
-* Batch insert / update
+* [Insert / update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Insert---Update)
+* [Batch insert / update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Batch)
 
 #### Comments ####
 All methods strictly return non-null objects / immutable collections.
