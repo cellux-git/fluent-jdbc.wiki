@@ -17,4 +17,4 @@ Supported operations are:
 * [Batch insert / update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Batch)
 
 #### Comments ####
-All methods strictly return non-null objects / immutable collections.
+All methods return non-null objects and immutable collections.
