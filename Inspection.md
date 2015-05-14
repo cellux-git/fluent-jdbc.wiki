@@ -12,6 +12,8 @@ Integer dbVersion = inspection.accessMetaData(
 ```
 ####Iterating/mapping ResultSets returned by DatabaseMetaData####
 A number of methods of DatabaseMetaData return ResultSets. For convenience, and avoid resource leaks FluentJdbc can iterate through these ResultSets and map the results as POJOs.
+
+Eg:
 ```java
 List<String> tableNames = inspection
     .selectFromMetaData(meta -> meta.getTables(null, null, null, null))
