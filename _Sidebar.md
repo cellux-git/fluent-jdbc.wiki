@@ -6,6 +6,7 @@
       * [Select](https://github.com/zsoltherpai/fluent-jdbc/wiki/Select)
       * [Insert / Update](https://github.com/zsoltherpai/fluent-jdbc/wiki/Insert---Update)
       * [Batch](https://github.com/zsoltherpai/fluent-jdbc/wiki/Batch)
+      * [Inspection](https://github.com/zsoltherpai/fluent-jdbc/wiki/Inspection)
     * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
     * [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types)
     * [Auto POJO mapping](https://github.com/zsoltherpai/fluent-jdbc/wiki/Auto-POJO-mapping)
