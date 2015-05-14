@@ -117,6 +117,5 @@ query
 Support for more types can be configured. See [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types) page for more details
 
 ####Transactions####
-Queries through the Query API are executed in transactions if the connections provided (either directly
-or by the ConnectionProvider implementation) are transaction managed. See [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) section in the documentation for more details and examples.
+Queries through the Query API are executed in transactions if the connections provided to FluentJdbc are transaction managed. See [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) section in the documentation for more details and examples.
 
