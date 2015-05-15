@@ -20,6 +20,7 @@ List<Customer> customers = query.select("SELECT * FROM CUSTOMER").listResult(cus
   * jdbc-supported types
   * java.time
   * custom types
+
 #####Custom type support#####
 Support for custom types - like value objects - can be configured in ObjectMappers builder.
 ```java
