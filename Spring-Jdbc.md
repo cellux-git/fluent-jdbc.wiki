@@ -8,10 +8,5 @@ ConnectionProvider cp = new DataSourceConnectionProvider(transactionalDataSource
 ```
 Alternatively transaction-managed connections can be acquired from JdbcTemplate's Connection callback:
 ```java
-JdbcTemplate jdbcTemplate = ...
-ConnectionProvider provider = query -> {
-	jdbcTemplate.execute(connection -> {
-		query.receive(connection);
-   	});
-}
+ConnectionProvider provider = query -> jdbcTemplate.execute(query::receive);
 ```
