@@ -1,4 +1,16 @@
-All queries will be executed in transactions as long as Connections provided to FluentJdbc are transaction-managed. This is possible in a number of ways:
+##### Programmatic transaction handling ######
+```java
+query.transaction().in(
+	() -> {
+		query
+        	.update("UPDATE CUSTOMER SET NAME = ?, ADDRESS = ?")
+        	.params("John Doe", "Dallas")
+        	.run();
+		// ... other queries, method calls, etc..
+	}
+)
+```
+Any queries executed by FluentJdbc within this callback will join this transaction - as long as they're in the same thread, and based on the same ConnectionProvider (DataSource). Connections / transactions to multiple DataSources - through multiple FluentJdbc setups/instances - are supported.
 
 ##### Using a transaction-aware DataSource #####
 Many frameworks provide transaction-aware DataSources. If's ConnectionProvider is based on such a DataSource, all FluentJdbc operations will be executed as part of the current transaction (if any). 
