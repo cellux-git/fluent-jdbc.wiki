@@ -1,4 +1,4 @@
-This guide shows how to get started with FluentJdbc in a project.
+This guide shows how to get started with FluentJdbc
 ###Requirements###
 Java 8
 ###Include FluentJdbc library###
@@ -6,26 +6,26 @@ Java 8
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>0.9.9</version>
+    <version>1.0</version>
 </dependency>
 ```
 ###Set up FluentJdbc instance###
-A FluentJdbc instance is responsible for configuring FluentJdbc for a project and provides access to the Query API. The Query API needs access to JDBC Connections, provided by a ConnectionProvider. The following example shows this based on a JDBC DataSource.
+Generally a single fluentJdbc instance is created for an application. It holds configuration, and creates the Query API instances (based on a DataSource or on a specific Connection object). The following example shows this based on a JDBC DataSource.
 ```java
 DataSource dataSource = ...
 ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
 	.connectionProvider(provider)
-        // optional other configuration
+        // optionally other configuration
 	.build();
 ```
-Note: There are many other ways than using a DataSource to integrate FluentJdbc to an environment. See further details at the Integration / ConnectionProvider section in the sidebar. 
+Note: There are other ways of providing connections to FluentJdbc. See further details at the Integration / ConnectionProvider section in wiki the sidebar. 
 ####Create a Query API instance####
-With the configured ConnectionProvider
+Based on the configured ConnectionProvider (thread-safe, re-entrant)
 ```java
 Query query = fluentJdbc.query();
 ```
-Alternatively with a given Connection instance
+Or alternatively based on a given Connection instance (re-entrant)
 ```java
 Connection connection = ...
 Query query = fluentJdbc.queryOn(connection);
@@ -117,5 +117,19 @@ query
 Support for more types can be configured. See [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types) page for more details
 
 ####Transactions####
-Queries through the Query API are executed in transactions if the connections provided to FluentJdbc are transaction managed. See [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions) section in the documentation for more details and examples.
-
+#####Programmatic transactions#####
+```java
+query.transaction().in(
+	() -> {
+		query
+        		.update("UPDATE CUSTOMER SET NAME = ?, ADDRESS = ?")
+        		.params("John Doe", "Dallas")
+        		.run();
+		someOtherBusinessOperationAlsoNeedingTransactions();
+	}
+)
+All queries executed in the block will be part of the transaction - in the same thread, based on the same FluentJdbc/ConnectionProvider.
+Exceptions cause rollback. It is possible to use multiple transactions/datasources simultaneously.
+```
+#####Transaction-aware DataSource######
+Transaction may be managed outside FluentJdbc, when its based on a transaction-aware datasource
