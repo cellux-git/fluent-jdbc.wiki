@@ -128,8 +128,7 @@ query.transaction().in(
 		someOtherBusinessOperationAlsoNeedingTransactions();
 	}
 )
-All queries executed in the block will be part of the transaction - in the same thread, based on the same FluentJdbc/ConnectionProvider.
-Exceptions cause rollback. It is possible to use multiple transactions/datasources simultaneously.
 ```
+All queries executed in the block will be part of the transaction - in the same thread, based on the same FluentJdbc/ConnectionProvider. Exceptions cause rollback. It is possible to use multiple transactions/datasources simultaneously.
 #####Transaction-aware DataSource######
 Transaction may be managed outside FluentJdbc, when its based on a transaction-aware datasource
