@@ -1,19 +1,23 @@
-####Motivation####
-FluentJdbc provides a fluent API for executing native SQL queries in java. It is best suited for projects that require fine control over SQL queries and operations in a convenient, declarative way. Can be used
-standalone or complement higher level abstractions like JPA or others.
+####About FluentJdbc####
+FluentJdbc is a java library for operating with SQL queries conveniently. Every SQL operation is a single,
+readable api call without any of the JDBC clutter. It supports functionality most similar
+jdbc wrappers prevent or abstract away, more details below.
 
-#####Main features / advantages over plain JDBC#####
-- a flexible, functional API making the most common JDBC operations trivial one-liners
-- implicit resource management, avoiding leaks of Connections, PreparedStatements, ResultSets
-- out of the box support for java.time, extension API for more custom types
-- automatic mapping of results to POJOs
-- named query parameters
+FluentJdbc's key features:
+* functional, fluent API
+* execution of select/insert/update/delete/alter/... statements as one-liners
+* parameter mapping (named, positional, supports java.time, plugins for custom types)
+* accessing generated keys of insert/update queries
+* transaction handling
+* big data (scalable, streaming style of batch and select)
+* automatic result to pojo mapping
+* database inspection
 
 ```xml
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>0.9.9</version>
+    <version>1.0.2</version>
 </dependency>
 ```
 
