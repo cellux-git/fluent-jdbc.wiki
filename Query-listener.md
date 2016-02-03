@@ -4,7 +4,7 @@ AfterQueryListener listener = executionDetails -> {
     if(executionDetails.success()) {
         log.debug(
             String.format(
-                "Query %s took %s seconds to execute", 
+                "Query %s took %s ms to execute", 
                 executionDetails.sql(), 
                 executionDetails.executionTimeMs()
             )
