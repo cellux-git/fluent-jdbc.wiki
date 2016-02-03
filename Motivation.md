@@ -12,12 +12,13 @@ FluentJdbc's key features:
 * big data (scalable, streaming style of batch and select)
 * automatic result to pojo mapping
 * database inspection
+* query listening (for eg logging, auditing, performance measurement)
 
 ```xml
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>1.0.2</version>
+    <version>1.0.4</version>
 </dependency>
 ```
 
