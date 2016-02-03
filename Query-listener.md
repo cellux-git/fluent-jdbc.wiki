@@ -2,7 +2,13 @@ Query listener - if configured - will be called after each SQL query (whether su
 ```java
 AfterQueryListener listener = executionDetails -> {
     if(executionDetails.success()) {
-        log.debug(String.format("Query %s took %s seconds to execute", executionDetails.sql(), executionDetails.executionTimeMs()))
+        log.debug(
+            String.format(
+                "Query %s took %s seconds to execute", 
+                executionDetails.sql(), 
+                executionDetails.executionTimeMs()
+            )
+        )
     }
 };
 
