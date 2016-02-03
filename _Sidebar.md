@@ -10,6 +10,7 @@
     * [Transactions](https://github.com/zsoltherpai/fluent-jdbc/wiki/Transactions)
     * [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types)
     * [Auto POJO mapping](https://github.com/zsoltherpai/fluent-jdbc/wiki/Auto-POJO-mapping)
+    * [Query listener](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-listener)
 
 * Integration
   * [ConnectionProvider](https://github.com/zsoltherpai/fluent-jdbc/wiki/ConnectionProvider)
