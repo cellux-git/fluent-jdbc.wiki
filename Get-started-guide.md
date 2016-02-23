@@ -115,6 +115,13 @@ query
 ```
 
 Support for more types can be configured. See [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types) page for more details
+####java.util.Optional support####
+```java
+Optional<LocalData> deadline = ...
+query.update("UPDATE CUSTOMER SET DEADLINE = ?")
+	.params(deadline)
+	.run();
+```
 ####Fetching generated key of an insert or updates####
 ```java
 UpdateResultGenKeys<Long> result = query
