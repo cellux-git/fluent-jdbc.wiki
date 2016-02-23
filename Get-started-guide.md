@@ -115,7 +115,14 @@ query
 ```
 
 Support for more types can be configured. See [Query parameter types](https://github.com/zsoltherpai/fluent-jdbc/wiki/Query-parameter-types) page for more details
-
+####Fetching generated key of an insert or updates####
+```java
+UpdateResultGenKeys<Long> result = query
+	.update("INSERT INTO CUSTOMER(NAME) VALUES(:name)")
+	.namedParams(namedParams)
+    .runFetchGenKeys(Mappers.singleLong());
+Long id = result.generatedKeys().get(0);
+```
 ####Transactions####
 #####Programmatic transactions#####
 ```java
@@ -132,3 +139,26 @@ query.transaction().in(
 All queries executed in the block will be part of the transaction - in the same thread, based on the same FluentJdbc/ConnectionProvider. Exceptions cause rollback. It is possible to use multiple transactions/datasources simultaneously.
 #####Transaction-aware DataSource######
 Transaction may be managed outside FluentJdbc, when its based on a transaction-aware datasource
+####Query listener####
+A listener provides a callback mechanism called on each FluentJdbc query operation. This allows things like SQL statement logging,
+performance measurement. The following example logs all successful SQL operations along with the time taken to execute them:
+```java
+AfterQueryListener listener = execution -> {
+    if(execution.success()) {
+        log.debug(
+            String.format(
+                "Query took %s ms to execute: %s",
+                execution.executionTimeMs(),
+                execution.sql()
+            )
+        )
+    }
+};
+
+FluentJdbc fluentJdbc = new FluentJdbcBuilder()
+    // other configuration
+    .afterQueryListener(listener)
+    .build();
+
+// run queries
+```
