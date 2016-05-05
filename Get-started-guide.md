@@ -6,7 +6,7 @@ Java 8
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>1.1</version>
+    <version>1.3</version>
 </dependency>
 ```
 ###Set up FluentJdbc instance###
