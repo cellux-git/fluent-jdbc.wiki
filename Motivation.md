@@ -6,7 +6,7 @@ jdbc wrappers prevent or abstract away, more details below.
 FluentJdbc's key features:
 * functional, fluent API
 * execution of select/insert/update/delete/alter/... statements as one-liners
-* parameter mapping (named, positional, supports java.time, plugins for custom types)
+* parameter mapping (named, positional, supports java.time, Collection parameters, plugins for custom types)
 * accessing generated keys of insert/update queries
 * transaction handling
 * big data (scalable, streaming style of batch and select)
@@ -18,7 +18,7 @@ FluentJdbc's key features:
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>1.1</version>
+    <version>1.3</version>
 </dependency>
 ```
 
