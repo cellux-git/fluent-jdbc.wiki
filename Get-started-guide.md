@@ -13,9 +13,8 @@ Java 8
 Generally a single fluentJdbc instance is created for an application. It holds configuration, and creates the Query API instances (based on a DataSource or on a specific Connection object). The following example shows this based on a JDBC DataSource.
 ```java
 DataSource dataSource = ...
-ConnectionProvider provider = new DataSourceConnectionProvider(dataSource);
 FluentJdbc fluentJdbc = new FluentJdbcBuilder()
-	.connectionProvider(provider)
+	.connectionProvider(dataSource)
         // optionally other configuration
 	.build();
 ```
@@ -99,7 +98,7 @@ query
 ```
 With named parameters:
 ```java
-Iterator<Map<String, Object>> params = ...;
+Iterator<Map<String, Object>> params = ...; // or stream
 query
 	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(:name, :address)")
 	.namedParams(params)
