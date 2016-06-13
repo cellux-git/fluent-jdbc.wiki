@@ -79,7 +79,7 @@ Long count = query
 ```java
 query
     .select("SELECT * FROM CUSTOMER")
-    .iterateResult(customerMapper, (customer) -> {
+    .iterateResult(rs -> {
         // do something with the customer
     });
 ```
