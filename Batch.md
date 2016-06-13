@@ -21,7 +21,7 @@ query
 	.run();
 ```
 ####Batch size####
-There is no default batch size, which means insert/updates will be executed in a single batch. This may lead to high memory consumption with large sets of data. The batch size can be specified for each query:
+There is no default batch size, which means insert/updates will be executed in a single batch. This may lead to high memory consumption with large sets of data. The batch size can be specified "globally" for FluentJdbc or per query:
  ```java
 query
 	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(:name, :address)")
