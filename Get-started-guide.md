@@ -47,7 +47,7 @@ Using named parameters
 UpdateResult result = query
 	.update("UPDATE CUSTOMER SET NAME = :name, ADDRESS = :address")
 	.namedParam("name", "John Doe")
-        .namedParam("address", "Dallas")
+	.namedParam("address", "Dallas")
 	.run();
 ```
 Note: parameter values can be provided as a map
