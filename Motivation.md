@@ -18,7 +18,7 @@ FluentJdbc's key features:
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>1.3</version>
+    <version>1.3.4</version>
 </dependency>
 ```
 
