@@ -6,7 +6,7 @@ Creates a batch insert or update query that can be parameterized, customized and
 ####Parameters####
 Both positional and named parameters are supported. Parameters needs to be provided as Iterators - to support big data. 
 ```java
-Iterator<List<Object>> params = ...;
+Stream<List<Object>> params = ...; // or Iterable/Iterator
 query
 	.batch("INSERT INTO CUSTOMER(NAME, ADDRESS) VALUES(?, ?)")
 	.params(params)
