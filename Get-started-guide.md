@@ -6,7 +6,7 @@ Java 8
 <dependency>
     <groupId>org.codejargon</groupId>
     <artifactId>fluentjdbc</artifactId>
-    <version>1.3.4</version>
+    <version>1.7</version>
 </dependency>
 ```
 ### Set up a FluentJdbc instance
@@ -44,7 +44,7 @@ UpdateResult result = query
 ```
 Using named parameters
 ```java
-UpdateResult result = query
+query
 	.update("UPDATE CUSTOMER SET NAME = :name, ADDRESS = :address")
 	.namedParam("name", "John Doe")
 	.namedParam("address", "Dallas")
