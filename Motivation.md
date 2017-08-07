@@ -1,4 +1,4 @@
-####About FluentJdbc####
+#### About FluentJdbc
 FluentJdbc is a java library for convenient native SQL querying. Blends well with Java 8 / functional code, supports functionality many jdbc wrappers prevent / abstract away, and is lightweight (~80K, no dependencies).
 
 FluentJdbc's key features:
