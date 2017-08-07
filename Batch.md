@@ -1,4 +1,4 @@
-###Batch insert and update queries####
+###Batch insert and update queries
 ```java
 query.batch(sqlQuery)...
 ```
