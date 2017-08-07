@@ -1,9 +1,9 @@
-###Select queries####
+### Select queries
 ```java
 query.select(sqlQuery)...
 ```
 Creates a select query that can be parameterized, customized and executed.
-####Parameters####
+#### Parameters
 Both positional and named parameters are supported
 ```java
 query
@@ -18,7 +18,7 @@ query
     .namedParams(params)
     ...
 ```
-####Query customization####
+#### Query customization
 Select queries can be customized, eg 
 * fetchSize - number of rows fetched from the db per round-trip, overrides default set in FluentJdbc (if any) or db vendor default
 * maxRows - limit max number of rows returned by the db 
@@ -30,8 +30,8 @@ query
     .maxRows(200)
     ...
 ```
-####Results####
-#####Mappers#####
+#### Results
+##### Mappers
 All result rows of a select query will be mapped to single java object by a Mapper.
 Mappers can be implemented manually
 ```java
@@ -46,21 +46,21 @@ ObjectMappers objectMappers = ObjectMappers.builder().build();
 Mapper<Customer> generatedCustomerMapper = objectMappers.forClass(Customer.class);
 ```
 Check [Auto POJO mapping](https://github.com/zsoltherpai/fluent-jdbc/wiki/Auto-POJO-mapping) page for more details.
-#####List#####
+##### List
 ```java
 List<Customer> customers = query
     .select("SELECT * FROM CUSTOMER WHERE NAME = ?")
     .params("John Doe")
     .listResult(customerMapper);
 ```
-#####Set#####
+##### Set
 ```java
 Set<Customer> customers = query
     .select("SELECT * FROM CUSTOMER WHERE NAME = ?")
     .params("John Doe")
     .setResult(customerMapper);
 ```
-#####Single result#####
+##### Single result
 There must be a result.
 ```java
 Long count = query
@@ -68,7 +68,7 @@ Long count = query
     .params("John Doe")
     .singleResult(Mappers.singleLong());
 ```
-#####First result#####
+##### First result
 May not have a result
 ```java
 Optional<Customer> customer = query
@@ -76,7 +76,7 @@ Optional<Customer> customer = query
     .params("John Doe")
     .firstResult(customerMapper);
 ```
-#####Consuming large results#####
+##### Consuming large results
 ```java
 query
     .select("SELECT * FROM CUSTOMER")
@@ -84,7 +84,7 @@ query
         // do something with the customer
     });
 ```
-#####Filter results in java#####
+##### Filter results in java
 ```java
 List<Customer> customer = query
     .select("SELECT * FROM CUSTOMER WHERE NAME = ?")
