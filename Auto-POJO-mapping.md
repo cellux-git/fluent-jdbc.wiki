@@ -1,4 +1,4 @@
-####Automatic POJO result mapping####
+#### Automagic POJO result mapping
 Select results can be mapped to POJOs automatically - based on object field name/db column name matching. Matching is case-insensitive and ignores '_' characters used particularly often in DB column names.
 ```java
 class Customer {
@@ -13,7 +13,7 @@ ObjectMappers objectMappers = ObjectMappers.builder().build();
 private static Mapper<Customer> customerMapper = objectMappers.forClass(Customer.class);
 ```
 List<Customer> customers = query.select("SELECT * FROM CUSTOMER").listResult(customerMapper);
-#####Requirements for the POJO#####
+##### Requirements for the POJO
 * Needs a no-arg constructor (can be private - since version 0.9.2). 
 * Fields can also be private / final, no need for accessor methods. 
 * Field types must be supported by FluentJdbc:
@@ -21,7 +21,7 @@ List<Customer> customers = query.select("SELECT * FROM CUSTOMER").listResult(cus
   * java.time
   * custom types
 
-#####Custom type support#####
+##### Custom type support
 Support for custom types - like value objects - can be configured in ObjectMappers builder.
 ```java
 Map<Class, ObjectMapperRsExtractor> extractors = ... 
@@ -29,7 +29,7 @@ ObjectMappers.builder()
     .converters(extractors)
     .build();
 ```
-######Example: supporting UUID######
+###### Example: supporting UUID
 ```java
 ObjectMapperRsExtractor uuidExtractor = (resultSet, i) -> UUID.fromString(resultSet.getString(i));
 Map<Class, ObjectMapperRsExtractor> extractors = new HashMap<>();
