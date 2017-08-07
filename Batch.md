@@ -3,7 +3,7 @@
 query.batch(sqlQuery)...
 ```
 Creates a batch insert or update query that can be parameterized, customized and executed.
-####Parameters####
+#### Parameters
 Both positional and named parameters are supported. Parameters needs to be provided as Iterators - to support big data. 
 ```java
 Stream<List<Object>> params = ...; // or Iterable/Iterator
@@ -20,7 +20,7 @@ query
 	.namedParams(params)
 	.run();
 ```
-####Batch size####
+#### Batch size
 There is no default batch size, which means insert/updates will be executed in a single batch. This may lead to high memory consumption with large sets of data. The batch size can be specified "globally" for FluentJdbc or per query:
  ```java
 query
