@@ -1,4 +1,4 @@
-###Supported types####
+### Supported types
 
 Queries accept the following types as parameters:
 * standard jdbc supported types (like Integer, Long, String, BigDecimal, java.sql.Date, primitives, ...)
@@ -13,7 +13,7 @@ query
 	.run();
 ```
 
-####Custom types####
+#### Custom types
 Support for more types - eg value objects - can be implemented using the ParamSetter interface and can be configured with FluentJdbcBuilder:
 ```java
 Map<Class, ParamSetter> paramSetters = ...
@@ -23,7 +23,7 @@ FluentJdbc fluentJdbc = new FluentJdbcBuilder()
     .build();
 ```
 
-#####Example: support for the UUID class - by setting it as a String#####
+##### Example: support for the UUID class - by setting it as a String
 ```java
 ParamSetter uuidParamSetter = (param, preparedStatement, i) -> {
     preparedStatement.setString(i, param.toString());
